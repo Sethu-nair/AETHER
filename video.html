@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video + Camera View</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            background: #111;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Left video */
+        #lesson-video {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+            background: black;
+        }
+
+        /* Right camera container */
+        #camera-container {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #222;
+        }
+
+        #camera {
+            width: 90%;
+            height: 90%;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left side video -->
+    <video id="lesson-video" controls autoplay>
+        <source src="v.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Right side camera -->
+    <div id="camera-container">
+        <video id="camera" autoplay muted playsinline></video>
+    </div>
+
+    <script>
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: "user"  // front camera
+                    },
+                    audio: false
+                });
+
+                const cameraElement = document.getElementById("camera");
+                cameraElement.srcObject = stream;
+
+            } catch (error) {
+                console.error("Camera error:", error);
+                alert("Unable to access camera. Please allow camera permissions.");
+            }
+        }
+
+        startCamera();
+    </script>
+
+</body>
+</html>
